@@ -59,7 +59,7 @@
     <meta name="twitter:image" content="https://www.axonvaventures.in/logo.webp" />
 
     <!-- Structured Data (JSON-LD) for Google Logo, Site Name & Organization -->
-    <script type="application/ld+json">
+    <!-- <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
@@ -92,7 +92,44 @@
           }
         ]
       }
-    </script>
+    </script> -->
+
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.axonvaventures.in/#website",
+      "url": "https://www.axonvaventures.in/",
+      "name": "Axonva Ventures",
+      "alternateName": "Axonva",
+      "publisher": {
+        "@id": "https://www.axonvaventures.in/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.axonvaventures.in/#organization",
+      "name": "Axonva Ventures",
+      "url": "https://www.axonvaventures.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.axonvaventures.in/logo.webp"
+      },
+      "sameAs": [
+        "https://www.instagram.com/axonva.ventures/"
+      ]
+    }
+  ]
+}
+</script>
+
+
+
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

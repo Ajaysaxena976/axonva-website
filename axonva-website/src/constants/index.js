@@ -35,13 +35,13 @@ export const CONTACT_INFO = {
 };
 
 export const SOCIAL_LINKS = {
-  instagram: "https://instagram.com/axonvaventures",
+  instagram: "https://www.instagram.com/axonva.ventures/",
   linkedin: "https://linkedin.com/company/axonva-ventures",
-  facebook: "https://facebook.com/axonvaventures",
+  facebook: "https://www.facebook.com/axonva.ventures/",
   twitter: "https://x.com/axonvaventures",
   youtube: "https://youtube.com/@axonvaventures",
   whatsapp: `https://wa.me/${CONTACT_INFO.whatsappNumber.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(CONTACT_INFO.whatsappMessage)}`,
-  github: "https://github.com/axonva-ventures",
+  // github: "https://github.com/axonva-ventures",
 };
 
 export const NAV_LINKS = [

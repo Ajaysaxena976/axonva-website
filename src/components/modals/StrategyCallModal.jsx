@@ -91,6 +91,9 @@ _Hello Axonva Team, I have booked a Strategy Consultation Call as per the detail
 
           {/* Modal Container */}
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="strategy-modal-title"
             initial={{ opacity: 0, scale: 0.92, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 20 }}
@@ -120,7 +123,7 @@ _Hello Axonva Team, I have booked a Strategy Consultation Call as per the detail
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
 
-                <h3 className="font-sora font-semibold text-2xl text-white">
+                <h3 id="strategy-modal-title" className="font-sora font-semibold text-2xl text-white">
                   Strategy Call Requested!
                 </h3>
 
@@ -159,7 +162,7 @@ _Hello Axonva Team, I have booked a Strategy Consultation Call as per the detail
                     </Badge>
                   </div>
 
-                  <h3 className="font-sora font-semibold text-2xl text-white tracking-tight">
+                  <h3 id="strategy-modal-title" className="font-sora font-semibold text-2xl text-white tracking-tight">
                     Book Your Strategy Call
                   </h3>
                   <p className="font-inter font-normal text-xs sm:text-sm text-slate-300 mt-1">
@@ -170,12 +173,13 @@ _Hello Axonva Team, I have booked a Strategy Consultation Call as per the detail
                 {/* 1. Name & Phone */}
                 <div className="space-y-3">
                   <div>
-                    <label className="text-xs font-inter font-medium text-slate-300 block mb-1">
+                    <label htmlFor="modal-name" className="text-xs font-inter font-medium text-slate-300 block mb-1">
                       Your Name *
                     </label>
                     <div className="relative">
-                      <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+                      <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" aria-hidden="true" />
                       <input
+                        id="modal-name"
                         type="text"
                         required
                         value={name}
@@ -187,12 +191,13 @@ _Hello Axonva Team, I have booked a Strategy Consultation Call as per the detail
                   </div>
 
                   <div>
-                    <label className="text-xs font-inter font-medium text-slate-300 block mb-1">
+                    <label htmlFor="modal-phone" className="text-xs font-inter font-medium text-slate-300 block mb-1">
                       Phone / WhatsApp Number *
                     </label>
                     <div className="relative">
-                      <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+                      <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" aria-hidden="true" />
                       <input
+                        id="modal-phone"
                         type="tel"
                         required
                         value={phone}
@@ -255,7 +260,7 @@ _Hello Axonva Team, I have booked a Strategy Consultation Call as per the detail
                           onClick={() => setSelectedTopic(topic)}
                           className={`font-inter font-semibold px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer ${
                             isSelected
-                              ? 'bg-[#ff5722] text-white shadow-sm'
+                              ? 'bg-[#c92a14] text-white shadow-sm'
                               : 'bg-white/[0.04] text-slate-300 hover:text-white border border-white/10'
                           }`}
                         >
@@ -270,7 +275,7 @@ _Hello Axonva Team, I have booked a Strategy Consultation Call as per the detail
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-700 hover:brightness-110 transition-all shadow-xl shadow-emerald-600/30 border border-emerald-400/30 cursor-pointer"
+                    className="w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-bold text-white bg-emerald-700 bg-gradient-to-r from-emerald-700 via-emerald-700 to-teal-800 hover:brightness-110 transition-all shadow-xl shadow-emerald-700/30 border border-emerald-400/30 cursor-pointer"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>Send on WhatsApp & Confirm Call</span>

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import {
   Mail,
   Phone,
@@ -13,7 +12,6 @@ import {
 } from 'lucide-react';
 
 import Card3D from '../components/common/Card3D';
-import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
 import {
   CONTACT_INFO,
@@ -92,10 +90,10 @@ export default function Contact() {
             <div className="space-y-6">
               {/* Direct Info Card */}
               <div className="p-6 rounded-3xl bg-[#0e0b36]/80 border border-white/10 shadow-xl backdrop-blur-xl">
-                <h3 className="font-sora font-semibold text-lg text-white mb-4 flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#ff5722]" />
+                <h2 className="font-sora font-semibold text-lg text-white mb-4 flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#ff5722]" aria-hidden="true" />
                   Direct Consultation Channels
-                </h3>
+                </h2>
 
                 <div className="space-y-4 text-xs sm:text-sm text-slate-300">
                   <a
@@ -180,7 +178,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="text-xs text-slate-500">
+            <div className="text-xs text-slate-400">
               {SITE_CONFIG.legalName} · Non-Disclosure Agreement (NDA) available upon request.
             </div>
           </div>
@@ -189,17 +187,15 @@ export default function Contact() {
           <div className="lg:col-span-7">
             <Card3D intensity={10} className="w-full">
               {submitted ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                <div
                   className="py-16 text-center flex flex-col items-center justify-center"
                 >
                   <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mb-4 shadow-xl">
-                    <CheckCircle2 className="w-8 h-8" />
+                    <CheckCircle2 className="w-8 h-8" aria-hidden="true" />
                   </div>
-                  <h3 className="text-2xl font-black text-white">
+                  <h2 className="text-2xl font-black text-white">
                     Inquiry Received Successfully!
-                  </h3>
+                  </h2>
                   <p className="mt-2 text-sm text-slate-300 max-w-md">
                     Thank you, <strong className="text-white">{formData.name}</strong>. Our senior growth and engineering leads have received your details and will get in touch within 2 business hours.
                   </p>
@@ -215,20 +211,20 @@ export default function Contact() {
                       href={SOCIAL_LINKS.whatsapp}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-sora font-semibold text-xs"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-sora font-semibold text-xs"
                     >
-                      <MessageSquare className="w-4 h-4" />
+                      <MessageSquare className="w-4 h-4" aria-hidden="true" />
                       <span>Ping us on WhatsApp Now</span>
                     </a>
                   </div>
-                </motion.div>
+                </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="pb-3 border-b border-white/10 flex items-center justify-between">
                     <div>
-                      <h3 className="font-sora font-semibold text-xl text-white tracking-tight">
+                      <h2 className="font-sora font-semibold text-xl text-white tracking-tight">
                         Project & Growth Brief
-                      </h3>
+                      </h2>
                       <p className="font-inter font-normal text-xs text-slate-400 mt-0.5">
                         Fill in your details below for a tailored proposal.
                       </p>
@@ -239,10 +235,11 @@ export default function Contact() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Full Name */}
                     <div>
-                      <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+                      <label htmlFor="contact-name" className="text-xs font-semibold text-slate-300 block mb-1.5">
                         Your Name *
                       </label>
                       <input
+                        id="contact-name"
                         type="text"
                         name="name"
                         required
@@ -255,10 +252,11 @@ export default function Contact() {
 
                     {/* Email */}
                     <div>
-                      <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+                      <label htmlFor="contact-email" className="text-xs font-semibold text-slate-300 block mb-1.5">
                         Work / Personal Email *
                       </label>
                       <input
+                        id="contact-email"
                         type="email"
                         name="email"
                         required
@@ -273,10 +271,11 @@ export default function Contact() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Phone / WhatsApp */}
                     <div>
-                      <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+                      <label htmlFor="contact-phone" className="text-xs font-semibold text-slate-300 block mb-1.5">
                         Phone / WhatsApp Number *
                       </label>
                       <input
+                        id="contact-phone"
                         type="tel"
                         name="phone"
                         required
@@ -289,10 +288,11 @@ export default function Contact() {
 
                     {/* Company Name */}
                     <div>
-                      <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+                      <label htmlFor="contact-company" className="text-xs font-semibold text-slate-300 block mb-1.5">
                         Company or Startup Name
                       </label>
                       <input
+                        id="contact-company"
                         type="text"
                         name="company"
                         value={formData.company}
@@ -306,10 +306,11 @@ export default function Contact() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {/* Service Needed */}
                     <div>
-                      <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+                      <label htmlFor="contact-service" className="text-xs font-semibold text-slate-300 block mb-1.5">
                         Primary Service Needed *
                       </label>
                       <select
+                        id="contact-service"
                         name="service"
                         value={formData.service}
                         onChange={handleChange}
@@ -328,10 +329,11 @@ export default function Contact() {
 
                     {/* Budget Range */}
                     <div>
-                      <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+                      <label htmlFor="contact-budget" className="text-xs font-semibold text-slate-300 block mb-1.5">
                         Estimated Budget
                       </label>
                       <select
+                        id="contact-budget"
                         name="budget"
                         value={formData.budget}
                         onChange={handleChange}
@@ -347,10 +349,11 @@ export default function Contact() {
 
                   {/* Project Details */}
                   <div>
-                    <label className="text-xs font-semibold text-slate-300 block mb-1.5">
+                    <label htmlFor="contact-message" className="text-xs font-semibold text-slate-300 block mb-1.5">
                       Tell us about your project & goals *
                     </label>
                     <textarea
+                      id="contact-message"
                       name="message"
                       rows={4}
                       required

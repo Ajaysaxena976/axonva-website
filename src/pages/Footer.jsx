@@ -6,9 +6,6 @@ import {
   Phone,
   MapPin,
   Clock,
-  MessageSquare,
-  Sparkles,
-  ExternalLink,
 } from 'lucide-react';
 import {
   InstagramIcon,
@@ -19,8 +16,6 @@ import {
   WhatsAppIcon,
 } from '../components/common/SocialIcons';
 import Logo from '../components/logo/Logo';
-import Badge from '../components/common/Badge';
-import { useModal } from '../context/useModal';
 import {
   SITE_CONFIG,
   CONTACT_INFO,
@@ -29,8 +24,6 @@ import {
 } from '../constants';
 
 export default function Footer() {
-  const { openStrategyModal } = useModal();
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -109,10 +102,10 @@ export default function Footer() {
 
           {/* Column 2: Web, Marketing & Branding (3 cols) */}
           <div className="lg:col-span-3">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#ff5722]" />
+            <h2 className="text-sm font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#ff5722]" aria-hidden="true" />
               Web & Digital Solutions
-            </h4>
+            </h2>
             <ul className="space-y-2.5 mb-6">
               {CORE_SERVICES.filter((s) => s.categoryId === 'web-digital').map((service) => (
                 <li key={service.id}>
@@ -182,10 +175,10 @@ export default function Footer() {
 
           {/* Column 4: Contact & Location Info (3 cols) */}
           <div className="lg:col-span-3">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+            <h2 className="text-sm font-bold text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />
               Direct Contacts
-            </h4>
+            </h2>
             <div className="space-y-3.5 text-xs sm:text-sm text-slate-300">
               <a
                 href={`mailto:${CONTACT_INFO.email}`}
@@ -217,34 +210,34 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar: Copyright & Back-to-Top */}
-        <div className=" flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 text-xs text-slate-400">
           <div>
             © 2025–2026 {SITE_CONFIG.legalName}. All rights reserved.
           </div>
 
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
-            <Link to="/services" className="hover:text-slate-300 transition-colors">
+            <Link to="/services" className="hover:text-white transition-colors">
               Services
             </Link>
-            <Link to="/tech-stack" className="hover:text-slate-300 transition-colors">
+            <Link to="/tech-stack" className="hover:text-white transition-colors">
               Tech Stack
             </Link>
-            <Link to="/growth" className="hover:text-slate-300 transition-colors">
+            <Link to="/growth" className="hover:text-white transition-colors">
               Growth
             </Link>
-            <Link to="/about" className="hover:text-slate-300 transition-colors">
+            <Link to="/about" className="hover:text-white transition-colors">
               About
             </Link>
-            <Link to="/contact" className="hover:text-slate-300 transition-colors">
+            <Link to="/contact" className="hover:text-white transition-colors">
               Contact
             </Link>
 
             <button
               onClick={scrollToTop}
-              className="p-2 rounded-xl bg-white/[0.04] border border-white/10 hover:bg-[#ff5722]/20 hover:border-[#ff5722]/50 hover:text-white text-slate-400 transition-all flex items-center gap-1.5 cursor-pointer ml-2"
+              className="p-2 rounded-xl bg-white/[0.04] border border-white/10 hover:bg-[#ff5722]/20 hover:border-[#ff5722]/50 hover:text-white text-slate-300 transition-all flex items-center gap-1.5 cursor-pointer ml-2"
               aria-label="Scroll back to top"
             >
-              <ArrowUp className="w-3.5 h-3.5" />
+              <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
               <span className="text-[11px] font-medium">Top</span>
             </button>
           </div>

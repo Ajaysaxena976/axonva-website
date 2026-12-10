@@ -92,7 +92,7 @@ export default function GrowthGraph() {
                     onClick={() => setActiveTab(tab.id)}
                     className={`font-inter font-semibold px-3 py-1.5 rounded-lg text-xs transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#ffa21f] to-[#ff5722] text-white shadow-md shadow-[#ff5722]/30'
+                        ? 'bg-[#c92a14] bg-gradient-to-r from-[#c83e0b] to-[#a61010] text-white shadow-md shadow-[#ff5722]/30'
                         : 'text-slate-400 hover:text-white hover:bg-white/5'
                     }`}
                   >
@@ -205,7 +205,7 @@ export default function GrowthGraph() {
               <Award className="w-3.5 h-3.5 text-[#ff9a1f]" />
               Data backed by actual client campaign telemetry
             </span>
-            <span className="text-slate-500">Live Optimization Weekly</span>
+            <span className="text-slate-400">Live Optimization Weekly</span>
           </div>
         </div>
       </Card3D>

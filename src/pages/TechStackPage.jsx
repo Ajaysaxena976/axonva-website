@@ -15,7 +15,6 @@ import {
 
 import SectionHeader from '../components/common/SectionHeader';
 import Card3D from '../components/common/Card3D';
-import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
 import { TECH_STACKS, SOCIAL_LINKS } from '../constants';
 import SEO from '../components/SEO';
@@ -144,7 +143,7 @@ export default function TechStackPage() {
                 onClick={() => setActiveFilter(cat.id)}
                 className={`font-inter font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all cursor-pointer flex items-center gap-2 ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#ffa21f] via-[#ff5722] to-[#d40d0d] text-white shadow-lg shadow-[#ff5722]/30 border border-white/20'
+                    ? 'bg-[#c92a14] bg-gradient-to-r from-[#c83e0b] via-[#c92a14] to-[#a61010] text-white shadow-lg shadow-[#ff5722]/30 border border-white/20'
                     : 'bg-[#120f3d]/70 text-slate-300 hover:text-white hover:bg-[#1a1656] border border-white/10'
                 }`}
               >
@@ -282,7 +281,7 @@ export default function TechStackPage() {
               href={SOCIAL_LINKS.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/30"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg shadow-emerald-700/30"
             >
               <span>Chat with Tech Lead on WhatsApp</span>
             </a>

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useId, useRef } from "react";
 import { Link } from "react-router-dom";
 import "../../styles/logo.css";
 
@@ -69,6 +69,8 @@ function createLogo(k) {
 export function AnimatedLogo({ stacked = false, height = 44, className = "" }) {
   const logoRef = useRef(null);
   const tiltRef = useRef(null);
+  const rawId = useId();
+  const uid = rawId.replace(/[^a-zA-Z0-9_-]/g, "");
 
   useEffect(() => {
     const element = logoRef.current;
@@ -112,7 +114,7 @@ export function AnimatedLogo({ stacked = false, height = 44, className = "" }) {
           viewBox="280 290 700 400"
           aria-hidden="true"
           dangerouslySetInnerHTML={{
-            __html: createLogo(stacked ? "b" : "n"),
+            __html: createLogo(uid),
           }}
         />
       </div>

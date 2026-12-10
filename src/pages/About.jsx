@@ -10,7 +10,6 @@ import {
 
 import SectionHeader from '../components/common/SectionHeader';
 import Card3D from '../components/common/Card3D';
-import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
 import Logo from '../components/logo/Logo';
 import {
@@ -195,7 +194,7 @@ export default function About() {
                 <div className="w-12 h-12 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center mb-4 text-[#ffa21f]">
                   <v.icon className="w-6 h-6" />
                 </div>
-                <h4 className="font-sora font-semibold text-lg text-white mb-2">{v.title}</h4>
+                <h3 className="font-sora font-semibold text-lg text-white mb-2">{v.title}</h3>
                 <p className="font-inter font-normal text-xs sm:text-sm text-slate-300 leading-relaxed">
                   {v.desc}
                 </p>

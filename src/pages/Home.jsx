@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -15,7 +14,6 @@ import {
   Share2,
   Cpu,
   CheckCircle2,
-  Zap,
   ChevronRight,
   MessageSquare,
   BarChart3,
@@ -88,15 +86,10 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             {/* Left Content Column */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-7 text-center lg:text-left"
-            >
+            <div className="lg:col-span-7 text-center lg:text-left">
             
               {/* Main Headline */}
-              <h1 className="font-sora font-extrabold text-3xl sm:text-5-2xl lg:text-3xl xl:text-3xl text-white tracking-tight leading-[1.08]">
+              <h1 className="font-sora font-extrabold text-3xl sm:text-4xl lg:text-4xl xl:text-4xl text-white tracking-tight leading-[1.08]">
                 We Build Digital Experiences{' '}
                 <span className="text-gradient-fire block mt-1">
                That Drives <br className='md:hidden'/> Revenue
@@ -152,27 +145,22 @@ export default function Home() {
               {/* Trust Badges */}
               <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-slate-400">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" aria-hidden="true" />
                   <span>React Native (iOS & Android)</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#ff9a1f]" />
+                  <CheckCircle2 className="w-4 h-4 text-[#ff9a1f]" aria-hidden="true" />
                   <span>Verified Meta & Google Partner</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-blue-400" />
+                  <CheckCircle2 className="w-4 h-4 text-blue-400" aria-hidden="true" />
                   <span>Full MERN & Next.js Architecture</span>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Right Interactive 3D Card Cluster Visual */}
-          <motion.div
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-5 relative"
-            >
+            <div className="lg:col-span-5 relative">
               <Card3D intensity={18} className="w-full">
                 <div className="flex flex-col gap-5 p-2">
                   {/* Top Bar with Brand Indicator */}
@@ -214,7 +202,7 @@ export default function Home() {
                         <span className="text-gradient-fire">5.2x</span>
                         <span className="text-[10px] text-emerald-400 font-bold">+340%</span>
                       </div>
-                      <span className="text-[10px] text-slate-500 mt-1">Google & Meta Funnels</span>
+                      <span className="text-[10px] text-slate-400 mt-1">Google & Meta Funnels</span>
                     </div>
 
                     <div className="p-3 rounded-xl bg-white/[0.04] border border-white/5 flex flex-col">
@@ -225,7 +213,7 @@ export default function Home() {
                         <span className="text-blue-400">99/100</span>
                         <span className="text-[10px] text-emerald-400 font-bold">Fast</span>
                       </div>
-                      <span className="text-[10px] text-slate-500 mt-1">Core Web Vitals Score</span>
+                      <span className="text-[10px] text-slate-400 mt-1">Core Web Vitals Score</span>
                     </div>
                   </div>
 
@@ -239,7 +227,7 @@ export default function Home() {
                   </div> */}
                 </div>
               </Card3D>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -251,55 +239,49 @@ export default function Home() {
       ======================================================== */}
       <section className="relative py-6 bg-[#080721]/90 border-y border-white/10 overflow-hidden">
         <div className="flex whitespace-nowrap overflow-hidden">
-          <motion.div
-            animate={{ x: [0, -1000] }}
-            transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
-            className="flex items-center gap-8 shrink-0 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-300/80"
-          >
-            {[
-              'React.js',
-              'Next.js 15 (SSR & SEO)',
-              'React Native (iOS & Android)',
-              'MERN Stack Architecture',
-              'Meta Ads (Facebook & Instagram)',
-              'Google Ads (Search & PMax)',
-              'Shopify & Custom E-Commerce',
-              'Amazon & Flipkart Marketplace',
-              'Search Engine Optimization (SEO)',
-              'AI Content & Automation Workflows',
-              '3D Brand Identity Systems',
-            ].map((tech, i) => (
-              <span key={i} className="flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-[#ff5722]" />
-                <span className="hover:text-white transition-colors">{tech}</span>
-              </span>
-            ))}
-          </motion.div>
+          <div className="animate-axonva-marquee">
+            <div className="flex items-center gap-8 shrink-0 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-300/80 pr-8">
+              {[
+                'React.js',
+                'Next.js 15 (SSR & SEO)',
+                'React Native (iOS & Android)',
+                'MERN Stack Architecture',
+                'Meta Ads (Facebook & Instagram)',
+                'Google Ads (Search & PMax)',
+                'Shopify & Custom E-Commerce',
+                'Amazon & Flipkart Marketplace',
+                'Search Engine Optimization (SEO)',
+                'AI Content & Automation Workflows',
+                '3D Brand Identity Systems',
+              ].map((tech, i) => (
+                <span key={i} className="flex items-center gap-3">
+                  <span className="w-2 h-2 rounded-full bg-[#ff5722]" aria-hidden="true" />
+                  <span className="hover:text-white transition-colors">{tech}</span>
+                </span>
+              ))}
+            </div>
 
-          <motion.div
-            animate={{ x: [0, -1000] }}
-            transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
-            className="flex items-center gap-8 shrink-0 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-300/80 ml-8"
-          >
-            {[
-              'React.js',
-              'Next.js 15 (SSR & SEO)',
-              'React Native (iOS & Android)',
-              'MERN Stack Architecture',
-              'Meta Ads (Facebook & Instagram)',
-              'Google Ads (Search & PMax)',
-              'Shopify & Custom E-Commerce',
-              'Amazon & Flipkart Marketplace',
-              'Search Engine Optimization (SEO)',
-              'AI Content & Automation Workflows',
-              '3D Brand Identity Systems',
-            ].map((tech, i) => (
-              <span key={`clone-${i}`} className="flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-[#ff5722]" />
-                <span className="hover:text-white transition-colors">{tech}</span>
-              </span>
-            ))}
-          </motion.div>
+            <div className="flex items-center gap-8 shrink-0 text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-300/80 pr-8" aria-hidden="true">
+              {[
+                'React.js',
+                'Next.js 15 (SSR & SEO)',
+                'React Native (iOS & Android)',
+                'MERN Stack Architecture',
+                'Meta Ads (Facebook & Instagram)',
+                'Google Ads (Search & PMax)',
+                'Shopify & Custom E-Commerce',
+                'Amazon & Flipkart Marketplace',
+                'Search Engine Optimization (SEO)',
+                'AI Content & Automation Workflows',
+                '3D Brand Identity Systems',
+              ].map((tech, i) => (
+                <span key={`clone-${i}`} className="flex items-center gap-3">
+                  <span className="w-2 h-2 rounded-full bg-[#ff5722]" />
+                  <span className="hover:text-white transition-colors">{tech}</span>
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -324,7 +306,7 @@ export default function Home() {
                   onClick={() => setActiveCategory(cat.id)}
                   className={`font-inter font-semibold px-5 py-3 rounded-2xl text-xs sm:text-sm transition-all cursor-pointer flex items-center gap-2 ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#ffa21f] via-[#ff5722] to-[#d40d0d] text-white shadow-xl shadow-[#ff5722]/30 scale-105 border border-white/20'
+                      ? 'bg-[#c92a14] bg-gradient-to-r from-[#c83e0b] via-[#c92a14] to-[#a61010] text-white shadow-xl shadow-[#ff5722]/30 scale-105 border border-white/20'
                       : 'bg-[#120f3d]/70 text-slate-300 hover:text-white hover:bg-[#1a1656] border border-white/10'
                   }`}
                 >
@@ -359,16 +341,11 @@ export default function Home() {
           })()}
 
           {/* Services Grid for Active Category */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeCategory}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.35 }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8"
-            >
-              {filteredServices.map((service) => {
+          <div
+            key={activeCategory}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8"
+          >
+            {filteredServices.map((service) => {
                 const IconComponent = iconMap[service.iconName] || Globe;
 
                 return (
@@ -441,8 +418,7 @@ export default function Home() {
                   </Card3D>
                 );
               })}
-            </motion.div>
-          </AnimatePresence>
+          </div>
 
           {/* View All Services Link */}
           <div className="mt-12 text-center">
@@ -653,29 +629,24 @@ export default function Home() {
                 >
                   <button
                     onClick={() => setOpenFaq(isOpen ? -1 : index)}
+                    aria-expanded={isOpen}
                     className="w-full p-5 text-left flex items-center justify-between gap-4 cursor-pointer"
                   >
                     <span className="text-sm sm:text-base font-bold text-white">
                       {faq.question}
                     </span>
-                    <span className="p-1 rounded-lg bg-white/[0.05] text-[#ff7a00] shrink-0">
+                    <span className="p-1 rounded-lg bg-white/[0.05] text-[#ff7a00] shrink-0" aria-hidden="true">
                       {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
                     </span>
                   </button>
 
-                  <AnimatePresence>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="px-5 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3"
-                      >
-                        {faq.answer}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {isOpen && (
+                    <div
+                      className="px-5 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/5 pt-3"
+                    >
+                      {faq.answer}
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -721,9 +692,9 @@ export default function Home() {
                   href={SOCIAL_LINKS.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-sora font-semibold text-white bg-emerald-600/90 hover:bg-emerald-500 transition-all shadow-lg shadow-emerald-600/30 border border-emerald-400/30 cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl text-base font-sora font-semibold text-white bg-emerald-700 hover:bg-emerald-600 transition-all shadow-lg shadow-emerald-700/30 border border-emerald-400/30 cursor-pointer"
                 >
-                  <MessageSquare className="w-5 h-5" />
+                  <MessageSquare className="w-5 h-5" aria-hidden="true" />
                   <span>WhatsApp Chat</span>
                 </a>
               </div>

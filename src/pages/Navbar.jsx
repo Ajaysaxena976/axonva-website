@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowRight, Phone, MessageSquare } from 'lucide-react';
 import Logo from '../components/logo/Logo';
 import Button from '../components/common/Button';
@@ -17,7 +16,7 @@ export default function Navbar() {
       setIsScrolled(window.scrollY > 20);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -79,8 +78,9 @@ export default function Navbar() {
               rel="noopener noreferrer"
               className="p-2.5 rounded-xl text-slate-300 hover:text-emerald-400 bg-white/[0.04] hover:bg-emerald-500/10 border border-white/10 hover:border-emerald-500/30 transition-all cursor-pointer"
               title="Chat on WhatsApp"
+              aria-label="Chat on WhatsApp"
             >
-              <MessageSquare className="w-4 h-4" />
+              <MessageSquare className="w-4 h-4" aria-hidden="true" />
             </a>
 
             <Button
@@ -100,96 +100,92 @@ export default function Navbar() {
               href={SOCIAL_LINKS.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
               className="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400"
             >
-              <MessageSquare className="w-4 h-4" />
+              <MessageSquare className="w-4 h-4" aria-hidden="true" />
             </a>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-xl text-slate-200 bg-white/[0.05] border border-white/10 hover:bg-white/10 transition-colors cursor-pointer"
               aria-label="Toggle Navigation Menu"
+              aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
             </button>
           </div>
         </div>
       </div>
 
       {/* Mobile Drawer Menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="lg:hidden border-b border-white/10 bg-[#060517]/98 backdrop-blur-2xl px-5 pt-4 pb-6 overflow-hidden shadow-2xl"
-          >
-            <div className="flex flex-col gap-2">
-              {NAV_LINKS.map((link) => {
-                const isHash = link.path.includes('#');
+      {mobileMenuOpen && (
+        <div
+          className="lg:hidden border-b border-white/10 bg-[#060517]/98 backdrop-blur-2xl px-5 pt-4 pb-6 overflow-hidden shadow-2xl"
+        >
+          <div className="flex flex-col gap-2">
+            {NAV_LINKS.map((link) => {
+              const isHash = link.path.includes('#');
 
-                if (isHash) {
-                  return (
-                    <a
-                      key={link.path}
-                      href={link.path}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="font-inter font-medium px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:text-white hover:bg-white/[0.06] transition-colors"
-                    >
-                      {link.label}
-                    </a>
-                  );
-                }
-
+              if (isHash) {
                 return (
-                  <NavLink
+                  <a
                     key={link.path}
-                    to={link.path}
+                    href={link.path}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={({ isActive }) =>
-                      `font-inter font-medium px-4 py-2.5 rounded-xl text-sm transition-all ${
-                        isActive
-                          ? 'text-[#ffa21f] bg-[#ff5722]/15 border border-[#ff5722]/30'
-                          : 'text-slate-200 hover:text-white hover:bg-white/[0.06]'
-                      }`
-                    }
+                    className="font-inter font-medium px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:text-white hover:bg-white/[0.06] transition-colors"
                   >
                     {link.label}
-                  </NavLink>
-                );
-              })}
-
-              <div className="pt-4 mt-2 border-t border-white/10 flex flex-col gap-3">
-                <Button
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    openStrategyModal();
-                  }}
-                  variant="primary"
-                  size="md"
-                  icon={ArrowRight}
-                  className="w-full justify-center"
-                >
-                  Book Strategy Call
-                </Button>
-
-                <div className="flex items-center justify-between text-xs text-slate-400 px-2 pt-2">
-                  <a
-                    href={`tel:${CONTACT_INFO.phoneClean}`}
-                    className="flex items-center gap-1.5 text-slate-300 hover:text-[#ffa21f]"
-                  >
-                    <Phone className="w-3.5 h-3.5" />
-                    <span>{CONTACT_INFO.phone}</span>
                   </a>
-                  <span className="text-[11px] text-slate-500">Gurugram / Delhi NCR</span>
-                </div>
+                );
+              }
+
+              return (
+                <NavLink
+                  key={link.path}
+                  to={link.path}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `font-inter font-medium px-4 py-2.5 rounded-xl text-sm transition-all ${
+                      isActive
+                        ? 'text-[#ffa21f] bg-[#ff5722]/15 border border-[#ff5722]/30'
+                        : 'text-slate-200 hover:text-white hover:bg-white/[0.06]'
+                    }`
+                  }
+                >
+                  {link.label}
+                </NavLink>
+              );
+            })}
+
+            <div className="pt-4 mt-2 border-t border-white/10 flex flex-col gap-3">
+              <Button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openStrategyModal();
+                }}
+                variant="primary"
+                size="md"
+                icon={ArrowRight}
+                className="w-full justify-center"
+              >
+                Book Strategy Call
+              </Button>
+
+              <div className="flex items-center justify-between text-xs text-slate-300 px-2 pt-2">
+                <a
+                  href={`tel:${CONTACT_INFO.phoneClean}`}
+                  className="flex items-center gap-1.5 text-slate-300 hover:text-[#ffa21f]"
+                >
+                  <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{CONTACT_INFO.phone}</span>
+                </a>
+                <span className="text-[11px] text-slate-400">Gurugram / Delhi NCR</span>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

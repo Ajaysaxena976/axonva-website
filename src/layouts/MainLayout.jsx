@@ -1,10 +1,22 @@
-import React, { useEffect } from "react";
+import React, { lazy, Suspense, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "../pages/Navbar";
 import Footer from "../pages/Footer";
 import BackgroundMesh from "../components/effects/BackgroundMesh";
 import { ModalProvider } from "../context/ModalContext";
-import StrategyCallModal from "../components/modals/StrategyCallModal";
+import { useModal } from "../context/useModal";
+
+const StrategyCallModal = lazy(() => import("../components/modals/StrategyCallModal"));
+
+function LazyStrategyCallModal() {
+  const { isOpen } = useModal();
+  if (!isOpen) return null;
+  return (
+    <Suspense fallback={null}>
+      <StrategyCallModal />
+    </Suspense>
+  );
+}
 
 function MainLayout() {
   const { pathname } = useLocation();
@@ -31,8 +43,8 @@ function MainLayout() {
         {/* Footer */}
         <Footer />
 
-        {/* Global Strategy Call Modal */}
-        <StrategyCallModal />
+        {/* Global Strategy Call Modal (loaded on demand) */}
+        <LazyStrategyCallModal />
       </div>
     </ModalProvider>
   );

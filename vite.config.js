@@ -8,8 +8,28 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
-
   ],
+  build: {
+    sourcemap: true,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react-vendor',
+              test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)/,
+              priority: 20,
+            },
+            {
+              name: 'motion',
+              test: /node_modules[\\/]framer-motion/,
+              priority: 15,
+            },
+          ],
+        },
+      },
+    },
+  },
    server: {
     allowedHosts: [
       'blocking-filed-pottery-mic.trycloudflare.com',

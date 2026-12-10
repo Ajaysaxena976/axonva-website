@@ -10,7 +10,6 @@ import {
 
 import SectionHeader from '../components/common/SectionHeader';
 import Card3D from '../components/common/Card3D';
-import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
 import GrowthGraph from '../components/effects/GrowthGraph';
 import {
@@ -196,7 +195,7 @@ export default function GrowthPage() {
                 <div className="text-3xl font-sora font-extrabold text-gradient-fire mb-3 font-mono">
                   {step.step}
                 </div>
-                <h4 className="font-sora font-semibold text-lg text-white mb-2">{step.title}</h4>
+                <h3 className="font-sora font-semibold text-lg text-white mb-2">{step.title}</h3>
                 <p className="font-inter font-normal text-xs sm:text-sm text-slate-300/80 leading-relaxed">
                   {step.description}
                 </p>
@@ -226,7 +225,7 @@ export default function GrowthPage() {
               href={SOCIAL_LINKS.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/30"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg shadow-emerald-700/30"
             >
               <MessageSquare className="w-4 h-4" />
               <span>Instant WhatsApp Discussion</span>

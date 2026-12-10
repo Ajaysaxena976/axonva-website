@@ -1,0 +1,16 @@
+# Axonva Ventures
+
+> Axonva Ventures is a full-stack web development, mobile app engineering, and performance digital marketing agency in India. We build high-speed React, Next.js, and React Native products and scale businesses through SEO, Google Ads, Meta Ads, and e-commerce growth systems.
+
+## Core Pages
+
+- [Home](https://www.axonvaventures.in/): Overview of Axonva Ventures, our 10 core services, client metrics, testimonials, and FAQs.
+- [Services](https://www.axonvaventures.in/services): Detailed breakdown of our 10 core services across Web & Digital Solutions, Digital Marketing & Branding, Performance Marketing, Search & Local Growth, and Marketplace Management.
+- [Tech Stack](https://www.axonvaventures.in/tech-stack): Our engineering stack including React.js, Next.js, React Native (iOS & Android), MERN Stack, analytics telemetry, and AI automation.
+- [Growth Framework](https://www.axonvaventures.in/growth): Interactive 6-month scaling projections, D2C/B2B/local playbooks, and our 4-step execution roadmap.
+- [About Us](https://www.axonvaventures.in/about): Company mission, values, and how Axonva unifies software engineering with performance marketing.
+- [Contact](https://www.axonvaventures.in/contact): Project inquiry form, consultation channels, office address, and operating hours.
+
+## Optional
+
+- [Sitemap](https://www.axonvaventures.in/sitemap.xml): XML sitemap of all public pages.

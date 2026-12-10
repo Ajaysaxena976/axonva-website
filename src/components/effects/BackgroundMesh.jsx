@@ -1,9 +1,8 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 
 export default function BackgroundMesh() {
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
       {/* Background dark color */}
       <div className="absolute inset-0 bg-[#060517]" />
 
@@ -11,54 +10,24 @@ export default function BackgroundMesh() {
       <div className="absolute inset-0 bg-mesh-grid opacity-60" />
 
       {/* Floating Orange/Red Glow (Top Left / Center) */}
-      <motion.div
-        animate={{
-          x: [0, 60, -30, 0],
-          y: [0, -40, 50, 0],
-          scale: [1, 1.15, 0.95, 1],
-        }}
-        transition={{
-          duration: 18,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-        className="absolute top-[-10%] left-[10%] w-[500px] h-[500px] rounded-full blur-[140px] opacity-25"
+      <div
+        className="animate-mesh-1 absolute top-[-10%] left-[10%] w-[380px] h-[380px] md:w-[500px] md:h-[500px] rounded-full blur-[90px] md:blur-[140px] opacity-25"
         style={{
           background: 'radial-gradient(circle, #ff5722 0%, #d40d0d 60%, transparent 80%)',
         }}
       />
 
       {/* Floating Cosmic Blue/Indigo Glow (Top Right) */}
-      <motion.div
-        animate={{
-          x: [0, -50, 40, 0],
-          y: [0, 60, -30, 0],
-          scale: [1, 1.2, 0.9, 1],
-        }}
-        transition={{
-          duration: 22,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-        className="absolute top-[5%] right-[5%] w-[550px] h-[550px] rounded-full blur-[150px] opacity-25"
+      <div
+        className="animate-mesh-2 absolute top-[5%] right-[5%] w-[400px] h-[400px] md:w-[550px] md:h-[550px] rounded-full blur-[95px] md:blur-[150px] opacity-25"
         style={{
           background: 'radial-gradient(circle, #2563eb 0%, #7c3aed 60%, transparent 80%)',
         }}
       />
 
       {/* Warm Golden Flare (Bottom Center) */}
-      <motion.div
-        animate={{
-          x: [0, 40, -50, 0],
-          y: [0, -30, 40, 0],
-          scale: [0.95, 1.1, 1, 0.95],
-        }}
-        transition={{
-          duration: 25,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }}
-        className="absolute bottom-[-15%] left-[30%] w-[600px] h-[600px] rounded-full blur-[160px] opacity-20"
+      <div
+        className="animate-mesh-3 hidden sm:block absolute bottom-[-15%] left-[30%] w-[520px] h-[520px] md:w-[600px] md:h-[600px] rounded-full blur-[110px] md:blur-[160px] opacity-20"
         style={{
           background: 'radial-gradient(circle, #ffa21f 0%, #ff3b1d 50%, transparent 75%)',
         }}

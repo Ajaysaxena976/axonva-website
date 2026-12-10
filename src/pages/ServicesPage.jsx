@@ -19,7 +19,6 @@ import {
 } from 'lucide-react';
 
 import Card3D from '../components/common/Card3D';
-import Badge from '../components/common/Badge';
 import Button from '../components/common/Button';
 import {
   SERVICE_CATEGORIES,
@@ -105,7 +104,7 @@ export default function ServicesPage() {
             onClick={() => setSelectedCategory('all')}
             className={`font-inter font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all cursor-pointer ${
               selectedCategory === 'all'
-                ? 'bg-gradient-to-r from-[#ffa21f] to-[#ff5722] text-white shadow-lg shadow-[#ff5722]/30 border border-white/20'
+                ? 'bg-[#c92a14] bg-gradient-to-r from-[#c83e0b] to-[#a61010] text-white shadow-lg shadow-[#ff5722]/30 border border-white/20'
                 : 'bg-[#120f3d]/70 text-slate-300 hover:text-white hover:bg-[#1a1656] border border-white/10'
             }`}
           >
@@ -122,7 +121,7 @@ export default function ServicesPage() {
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`font-inter font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-all cursor-pointer flex items-center gap-1.5 ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#ffa21f] via-[#ff5722] to-[#d40d0d] text-white shadow-lg shadow-[#ff5722]/30 border border-white/20'
+                    ? 'bg-[#c92a14] bg-gradient-to-r from-[#c83e0b] via-[#c92a14] to-[#a61010] text-white shadow-lg shadow-[#ff5722]/30 border border-white/20'
                     : 'bg-[#120f3d]/70 text-slate-300 hover:text-white hover:bg-[#1a1656] border border-white/10'
                 }`}
               >
@@ -160,7 +159,7 @@ export default function ServicesPage() {
                               <span className="text-xs font-mono font-bold text-[#ffa21f]">
                                 Service {service.serviceNumber}
                               </span>
-                              <span className="text-slate-500 text-xs">•</span>
+                              <span className="text-slate-400 text-xs">•</span>
                               <span className="text-xs font-inter font-medium text-slate-400">
                                 {service.categoryName}
                               </span>
@@ -274,7 +273,7 @@ export default function ServicesPage() {
               href={SOCIAL_LINKS.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/30"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg shadow-emerald-700/30"
             >
               <MessageSquare className="w-4 h-4" />
               <span>Direct Founder WhatsApp</span>
